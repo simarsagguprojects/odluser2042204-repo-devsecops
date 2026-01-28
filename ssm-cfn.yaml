@@ -1,0 +1,22 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: CloudFormation template for a versioned S3 bucket with a custom name.
+
+
+Resources:
+  MyVersionedS3Bucket:
+    Type: 'AWS::S3::Bucket'
+    Properties:
+      BucketName: devsecops-test-bucket # Use the parameter value
+      PublicAccessBlockConfiguration: # Best practice to block public access
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+
+Outputs:
+  BucketArn:
+    Description: The ARN of the newly created S3 bucket
+    Value: !GetAtt MyVersionedS3Bucket.Arn
+  BucketDomainName:
+    Description: The domain name of the S3 bucket
+    Value: !GetAtt MyVersionedS3Bucket.DomainName
